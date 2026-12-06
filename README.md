@@ -17,7 +17,9 @@ Latency (batch 1, 256 tokens, `p50`): **2.36 ms** RTX 3090 (ONNX FP16, `64.5 MB`
 ## Install & Quickstart
 
 ```bash
-pip install git+https://github.com/protortyp/pii-guard.git
+uv tool install git+https://github.com/protortyp/pii-guard.git
+# or add as a project dependency:
+uv add git+https://github.com/protortyp/pii-guard.git
 ```
 
 ### Python
