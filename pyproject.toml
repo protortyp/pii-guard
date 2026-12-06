@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pii-guard"
+version = "0.1.0"
+description = "Fast 32M 8K-context Apache-2.0 PII & secret redaction library and CLI (ONNX Runtime)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "huggingface_hub>=0.26.0",
+    "numpy>=1.26.0",
+    "onnxruntime>=1.19.0",
+    "tokenizers>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+
+[project.scripts]
+pii-guard = "pii_guard.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pii_guard"]
+
+[tool.ruff]
+line-length = 100
